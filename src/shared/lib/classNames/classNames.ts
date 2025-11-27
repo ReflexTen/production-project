@@ -7,8 +7,8 @@ export function classNames(
 ) {
   return [
     cls,
-    ...additional,
-    ...Object.entries(mods ?? {})
+    ...additional.filter(Boolean),
+    ...Object.entries(mods)
       .filter(([key, val]) => Boolean(val))
       .map(([key, val]) => key),
   ].join(' ');

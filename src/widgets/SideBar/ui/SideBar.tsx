@@ -1,15 +1,15 @@
 import { useState } from 'react';
 import * as cls from './SideBar.module.scss';
-import { classNames } from 'shared/lib/classNames/classNames';
-import { ThemeSwitcher } from 'widgets/ThemeSwitcher';
+import { classNames } from '../../../shared/lib/classNames/classNames';
 import { LangSwitcher } from 'widgets/LangSwitcher';
+import { ThemeSwitcher } from 'widgets/ThemeSwitcher/ui/ThemeSwitcher';
+import { Button } from 'shared/ui/Button/Button';
 
 interface SideBarProps {
   className?: string;
 }
-
 export const SideBar = ({ className }: SideBarProps) => {
-  const [collapsed, setCollapsed] = useState(true);
+  const [collapsed, setCollapsed] = useState(false);
 
   const onToggle = () => {
     setCollapsed((prev) => !prev);
@@ -17,11 +17,14 @@ export const SideBar = ({ className }: SideBarProps) => {
 
   return (
     <div
+      data-testid="sidebar"
       className={classNames(cls.sideBar, [className], {
         [cls.collapsed]: collapsed,
       })}
     >
-      <button onClick={onToggle}>toggle</button>
+      <Button data-testid="sidebar-toggle" onClick={onToggle}>
+        toggle
+      </Button>
       <div className={cls.switchers}>
         <ThemeSwitcher />
         <LangSwitcher className={cls.lang} />
