@@ -33,7 +33,7 @@ export function buildLoaders({ isDev }: IBuildOptons): webpack.RuleSetRule[] {
           modules: {
             auto: (resPath: string) => resPath.includes('.module.scss'),
             localIdentName: isDev
-              ? '[path][name]__[local]--[hash:base64:5]'
+              ? '[local]'
               : '[hash:base64:8]',
           },
         },

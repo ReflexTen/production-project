@@ -3,7 +3,7 @@ import { useTheme } from './providers/ThemeProvider';
 import { classNames } from 'shared/lib/classNames/classNames';
 import { AppRouter } from './providers/router';
 import { Navbar } from 'widgets/Navbar';
-import { SideBar } from 'widgets/SideBar';
+import { Sidebar } from 'widgets/Sidebar';
 import { useEffect } from 'react';
 
 const App = () => {
@@ -19,7 +19,7 @@ const App = () => {
     <div className={classNames('app', [theme])}>
       <Navbar />
       <div className="content-page">
-        <SideBar />
+        <Sidebar />
         <AppRouter />
       </div>
     </div>
