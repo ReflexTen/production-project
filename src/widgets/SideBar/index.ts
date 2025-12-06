@@ -1,1 +1,1 @@
-export { SideBar } from './ui/SideBar';
+export { Sidebar } from './ui/Sidebar';

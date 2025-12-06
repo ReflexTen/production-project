@@ -8,7 +8,7 @@ import { Button } from 'shared/ui/Button/Button';
 interface SideBarProps {
   className?: string;
 }
-export const SideBar = ({ className }: SideBarProps) => {
+export const Sidebar = ({ className }: SideBarProps) => {
   const [collapsed, setCollapsed] = useState(false);
 
   const onToggle = () => {
